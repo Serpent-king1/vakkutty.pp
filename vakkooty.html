@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaKKoTTy Gaming CUSTOM PLAYER PROGRESSION</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+    .card {
+      background: #1c1c1c;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      background: #222;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .modal-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+    }
+    .modal img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      background: #444;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>VaKKoTTy Gaming CUSTOM PLAYER PROGRESSION</h1>
+
+  <div class="grid" id="playerGrid"></div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal">
+      <img id="modalImg" src="" />
+      <h2 id="modalName"></h2>
+      <div class="close-btn" onclick="closeModal()">Close</div>
+    </div>
+  </div>
+
+<script>
+  const players = [
+    {file:"IMG_20251123_124030.jpg", name:"Samuel Eto o"},
+    {file:"IMG_20251123_124109.jpg", name:"Cristiano Ronaldo"},
+    {file:"IMG_20251123_124151.jpg", name:"Johan Cruyff"},
+    {file:"IMG_20251123_124322.jpg", name:"Michel Platini"},
+    {file:"IMG_20251123_124415.jpg", name:"Lothar Matthaus"},
+    {file:"IMG_20251123_124449.jpg", name:"Philipp Lahm"},
+    {file:"IMG_20251123_124524.jpg", name:"Rio Ferdinand"},
+    {file:"IMG_20251123_124555.jpg", name:"Lilian Thuram"},
+    {file:"maldini.jpg", name:"Paolo Maldini"},
+    {file:"IMG_20251123_124758.jpg", name:"Edwin Van der Sar"},
+    {file:"IMG_20251123_124922.jpg", name:"Edmilson"},
+    {file:"mbappe.jpg", name:"Kylian Mbappe"},
+    {file:"IMG_20251123_125307.jpg", name:"K.Heinz Rummenegee"},
+    {file:"IMG_20251123_125346.jpg", name:"Zlatan Ibrahimovic"},
+    {file:"IMG_20251123_125458.jpg", name:"Pele"},
+    {file:"IMG_20251123_125532.jpg", name:"Ruud Gullit"},
+    {file:"IMG_20251123_125559.jpg", name:"Francesco Totti"},
+    {file:"IMG_20251123_125714.jpg", name:"Yaya Toure"},
+    {file:"IMG_20251123_125755.jpg", name:"Lionel Messi"},
+    {file:"IMG_20251123_125943.jpg", name:"Gennaro Gattuso"},
+    {file:"1763886992788.jpg", name:"Andriy Shevchenko"},
+ {file:"nedved.jpg", name:"Pavel Nedved"},
+ {file:"bale.jpg", name:"Gareth Bale"},
+{file:"suarez.jpg", name:"Luis Suarez"},
+{file:"panucci.jpg", name:"Christian Panucci"},
+  ];
+
+  const grid = document.getElementById("playerGrid");
+
+  players.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <img src="Players/${p.file}" alt="${p.name}">
+      <h3>${p.name}</h3>
+    `;
+    div.onclick = () => openModal(p);
+    grid.appendChild(div);
+  });
+
+  function openModal(p){
+    document.getElementById("modalImg").src = `Players/${p.file}`;
+    document.getElementById("modalName").textContent = p.name;
+    document.getElementById("modalBg").style.display = "flex";
+  }
+  function closeModal(){
+    document.getElementById("modalBg").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
